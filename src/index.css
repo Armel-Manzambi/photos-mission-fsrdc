@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Design institutionnel luxueux - mode clair */
+    --background: 45 30% 95%;            /* ivoire chaud */
+    --foreground: 220 33% 16%;           /* bleu nuit */
+    --card: 0 0% 100%;
+    --card-foreground: 220 33% 16%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 33% 16%;
+    --primary: 222 77% 17%;              /* bleu marine FSRDC */
+    --primary-foreground: 45 30% 95%;
+    --secondary: 45 30% 95%;
+    --secondary-foreground: 222 77% 17%;
+    --muted: 45 25% 92%;
+    --muted-foreground: 220 13% 40%;
+    --accent: 45 25% 92%;
+    --accent-foreground: 222 77% 17%;
+    --gold: 39 58% 42%;                  /* or antique */
+    --gold-foreground: 30 50% 10%;
+    --destructive: 3 60% 38%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 40 25% 86%;
+    --input: 40 25% 86%;
+    --ring: 222 77% 17%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    /* Mode sombre - noir profond élégant */
+    --background: 222 14% 6%;
+    --foreground: 40 30% 90%;
+    --card: 222 15% 10%;
+    --card-foreground: 40 30% 90%;
+    --popover: 222 15% 10%;
+    --popover-foreground: 40 30% 90%;
+    --primary: 219 67% 73%;              /* bleu lumineux doux */
+    --primary-foreground: 222 14% 6%;
+    --secondary: 222 14% 16%;
+    --secondary-foreground: 40 30% 90%;
+    --muted: 222 14% 14%;
+    --muted-foreground: 40 14% 60%;
+    --accent: 222 14% 14%;
+    --accent-foreground: 40 30% 90%;
+    --gold: 39 60% 58%;                  /* or qui brille */
+    --gold-foreground: 30 50% 10%;
+    --destructive: 3 60% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 222 14% 18%;
+    --input: 222 14% 18%;
+    --ring: 219 67% 73%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html, body { @apply h-full; }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image:
+      radial-gradient(ellipse 85% 60% at 92% -10%, hsl(var(--gold) / 0.06), transparent 65%),
+      radial-gradient(ellipse 70% 50% at 0% 105%, hsl(var(--primary) / 0.05), transparent 60%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  ::selection { @apply bg-gold/20 text-foreground; }
+}
+
+@layer utilities {
+  .gold-shine {
+    @apply relative overflow-hidden;
+  }
+  .gold-shine::after {
+    content: "";
+    @apply absolute inset-y-0 -left-3/4 w-3/5 bg-gradient-to-r from-transparent via-white/20 to-transparent transition-all duration-1000;
+  }
+  .gold-shine:hover::after { left: 130%; }
+}
